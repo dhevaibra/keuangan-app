@@ -10,12 +10,17 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('transactions', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('transactions', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('user_id')->constrained()->restrictOnDelete();
+        $table->foreignId('category_id')->constrained()->restrictOnDelete();
+        $table->decimal('amount', 15, 2);
+        $table->date('transaction_date')->index();
+        $table->string('description')->nullable();
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

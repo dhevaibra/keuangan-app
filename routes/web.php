@@ -5,7 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
-
+use App\Http\Controllers\DashboardController;
 
 Route::get('/halo', function () {
     return view('halo', ['nama' =>'Dheva']);
@@ -19,8 +19,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/test-admin', fn () => 'Halaman Admin')->middleware('role:admin');
     Route::get('/test-finance', fn () => 'Halaman Finance')->middleware('role:admin,finance');
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::resource('users', UserController::class)
     ->except('show')
     ->middleware('role:admin');

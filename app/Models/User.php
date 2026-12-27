@@ -46,4 +46,9 @@ public function transactions()
             'password' => 'hashed',
         ];
     }
+
+    public function canManage(): bool
+{
+    return in_array($this->role, ['admin', 'finance']);
+}
 }

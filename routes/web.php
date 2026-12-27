@@ -1,7 +1,26 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
+
 
 Route::get('/halo', function () {
     return view('halo', ['nama' =>'Dheva']);
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/test-admin', fn () => 'Halaman Admin')->middleware('role:admin');
+    Route::get('/test-finance', fn () => 'Halaman Finance')->middleware('role:admin,finance');
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::resource('categories', CategoryController::class)
+    ->except('show')
+    ->middleware('role:admin,finance');
 });

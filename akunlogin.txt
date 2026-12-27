@@ -1,0 +1,8 @@
+Admin:
+dheva@gmail.com - dheva123
+
+Finance:
+finance@example.com - password (passwordnya adalah "password")
+
+Viewers:
+viewers@example.com - password (passwordnya adalah "password")

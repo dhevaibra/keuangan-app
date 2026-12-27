@@ -25,6 +25,10 @@
                     @if (Route::has('transactions.index'))
                         <li class="nav-item"><a class="nav-link" href="{{ route('transactions.index') }}">Transaksi</a></li>
                     @endif
+
+                    @if (auth()->user()->role === 'admin' && Route::has('users.index'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('users.index') }}">Pengguna</a></li>
+                    @endif
                 </ul>
                 <span class="navbar-text me-3">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
                 <form method="POST" action="{{ route('logout') }}">
@@ -39,9 +43,10 @@
     <main class="container py-4">
         @if (session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
         @if (session('error'))
-    <div class="alert alert-danger">{{ session('error') }}</div>
-@endif
+            <div class="alert alert-danger">{{ session('error') }}</div>
         @endif
 
         @yield('content')
